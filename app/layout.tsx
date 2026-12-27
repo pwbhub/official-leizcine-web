@@ -7,7 +7,7 @@ const siteUrl = SITE_ORIGIN;
 export const metadata: Metadata = {
   title: 'LeizCine™ — See beyond the ordinary.',
   description: 'A creative camera for Android. Explore stills, cinematic video, LOG, RAW, and LeizCine QA previews.',
-  icons: { icon: assetPath('/assets/img/2026-12/favicon.png'), apple: assetPath('/assets/img/2026-12/favicon.png') },
+  icons: { icon: assetPath('/assets/img/2026-12/leizcine-splash-logo.png'), apple: assetPath('/assets/img/2026-12/leizcine-splash-logo.png') },
   metadataBase: new URL(siteUrl),
   alternates: { canonical: `${BASE_PATH}/` },
   openGraph: {
@@ -21,6 +21,6 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return <html lang="en"><head>
     <meta name="theme-color" content="#090909" />
-    {['tokens', 'base', 'components', 'sections', 'guide', 'leizcine-frost', 'leizcine-official', 'official-2026', 'next-refresh'].map(name => <link key={name} rel="stylesheet" href={assetPath(`/assets/css/${name}.css`)} />)}
+    {['tokens', 'base', 'components', 'sections', 'guide', 'leizcine-frost', 'leizcine-official', 'official-2026', 'next-refresh'].map(name => <link key={name} rel="stylesheet" href={assetPath(`/assets/css/${name}.css`) + (name === 'next-refresh' ? '?v=20261227-brand2' : '')} />)}
   </head><body>{children}</body></html>;
 }

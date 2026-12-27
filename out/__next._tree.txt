@@ -6,6 +6,6 @@
 :HL["/official-leizcine-web/assets/css/leizcine-frost.css","style"]
 :HL["/official-leizcine-web/assets/css/leizcine-official.css","style"]
 :HL["/official-leizcine-web/assets/css/official-2026.css","style"]
-:HL["/official-leizcine-web/assets/css/next-refresh.css","style"]
+:HL["/official-leizcine-web/assets/css/next-refresh.css?v=20261227-brand2","style"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"76z6OpLjAiFLo2w5cKlt4","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"NyQ6iyUeS4yrq5OLEvjT_","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
