@@ -21,6 +21,9 @@ npm run start
 
 The static export in `out/` is intentionally tracked for cPanel hosting. Rebuild before every release and include both source and the regenerated `out/` in your commit. The hosting server serves the export without a running Node.js process. Never commit `node_modules`, `.next`, or environment secrets.
 
-After pushing a release, open the cPanel Git Version Control repository, update from remote, and deploy the HEAD commit once its deployment configuration and document root are set.
+The cPanel-managed clone is kept outside the public web root (`repositories/Official-LeizCine-Web`). The checked-in `.cpanel.yml` deploys only the contents of `out/` to the dedicated document root `$HOME/public_html/official-leizcine-web`. First configure the chosen domain to point at that directory in cPanel; the deployment intentionally refuses to run until the directory exists. Existing unrelated sites and files outside this directory are not touched.
+
+After pushing a release, open cPanel > Git Version Control > Official-LeizCine-Web > Manage > Pull or Deploy. Click **Update from Remote**, confirm the HEAD commit matches GitHub, then click **Deploy HEAD Commit**. Verify the live HTTPS website. The script does not delete files from the destination, so obsolete generated assets may be retained.
 
 QA media and roadmap previews are not claims of public release availability. All short videos are silent excerpts from supplied material; grading assets are unchanged.
+

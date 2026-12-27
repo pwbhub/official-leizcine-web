@@ -1,0 +1,4 @@
+---
+deployment:
+  tasks:
+    - 'test -f out/index.html && test -d "$HOME/public_html/official-leizcine-web" && /bin/cp -a out/. "$HOME/public_html/official-leizcine-web/"'
