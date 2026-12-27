@@ -53,7 +53,7 @@
 .release-card__intro > p { color: #b8b8b8; max-width: 47ch; font-size: 16px; }
 .new-hero__intro, .new-hero__actions, .release-card__intro, .release-card__actions,
 .dual-product__copy, .mode-stage > *, .spec-pair > *, .footer__grid > * { min-width: 0; }
-.new-hero__grid, .release-card { grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); }
+.new-hero__grid { grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); }
 .release-card { grid-template-columns: minmax(0,1fr) minmax(0,1.15fr); }
 .hero-phone, .release-card__image img { height: auto; }
 
@@ -65,7 +65,11 @@
   .hero-foot { max-width: 690px; margin: 0; padding-top: 4px; }
   .release-card { grid-template-columns: minmax(0,1fr); min-height: 0; gap: 22px; }
   .release-card__image img { max-height: 350px; max-width: 620px; }
-  .nav .nav__links { z-index: 3; max-height: calc(100dvh - 92px); overflow-y: auto; }
+  .nav .nav__links {
+    z-index: 3; max-height: calc(100dvh - 92px); overflow-y: auto;
+    background: rgba(16,16,16,.94); border-color: #ffffff26;
+    box-shadow: 0 16px 36px #000b; -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px);
+  }
   .mode-stage, .grade { grid-template-columns: minmax(0,1fr); }
   .spec-card .kv dt, .spec-card .kv dd { min-width: 0; }
 }
