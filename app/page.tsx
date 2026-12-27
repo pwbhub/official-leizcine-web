@@ -1,9 +1,10 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { assetPath } from './site-path';
 
-const ASSET = '/assets/img/2026-12/';
-const GRADING = '/assets/img/grading/';
+const ASSET = assetPath('/assets/img/2026-12/');
+const GRADING = assetPath('/assets/img/grading/');
 const modes = [
   { name: 'PIC', image: 'qa-pic.webp', title: 'Make a still count.', description: 'Compose and expose with intention. Capture available still formats with camera-level controls.', details: ['Manual exposure and focus', 'White balance and framing', 'Device-supported formats'] },
   { name: 'SDR', image: 'qa-view.webp', title: 'Capture and share.', description: 'A direct recording workflow for everyday video production, with supported device combinations.', details: ['1080p / 4K targets', '15 / 24 / 30 fps targets', 'Exposure and audio monitoring'] },
@@ -98,7 +99,7 @@ export default function Home() {
       </div></section>
       <section className="section refresh-section" id="gallery"><div className="container">
         {intro('Moments in motion.','Short, silent previews from the supplied LeizCine camera tests and interface recordings, not quality benchmarks.')}
-        <div className="clip-grid">{clips.map(([file,title,type])=><article className="clip-card" key={file}><video controls muted playsInline preload="none" poster={ASSET+file+'.webp'} aria-label={title} onPlay={e=>document.querySelectorAll<HTMLVideoElement>('video').forEach(v=>{if(v!==e.currentTarget)v.pause()})}><source src={'/assets/video/'+file+'.mp4'} type="video/mp4"/></video><div className="clip-card__caption"><h3>{title}</h3><span>{type} · December 2026</span></div></article>)}</div>
+        <div className="clip-grid">{clips.map(([file,title,type])=><article className="clip-card" key={file}><video controls muted playsInline preload="none" poster={ASSET+file+'.webp'} aria-label={title} onPlay={e=>document.querySelectorAll<HTMLVideoElement>('video').forEach(v=>{if(v!==e.currentTarget)v.pause()})}><source src={assetPath('/assets/video/'+file+'.mp4')} type="video/mp4"/></video><div className="clip-card__caption"><h3>{title}</h3><span>{type} · December 2026</span></div></article>)}</div>
         <div className="section-intro campaign-intro"><h2>LeizCine in frame.</h2><p>Latest campaign artwork from the LeizCine team. Click to view full size. Printed campaign notes are illustrative.</p></div><div className="campaign-grid">{posters.map((p,i)=><button className="campaign-item" type="button" ref={el=>{artButtons.current[i]=el}} key={p} onClick={()=>{opener.current=i;setPoster(i);modal.current?.showModal()}}>{image(`campaign-${i+1}.webp`,p)}<span><strong>{p}</strong></span></button>)}</div>
       </div></section>
       <section className="section refresh-section" id="specs"><div className="container">{intro('Ready for your device?','Technical beta compatibility. Suggested memory and storage targets are not hard installation limits.')}
