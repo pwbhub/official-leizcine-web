@@ -47,3 +47,132 @@
   .nav .nav__brand .brand-mark { width: 23px; height: 23px; }
   .nav .nav__brand .brand-wordmark { width: 91px; height: 33px; }
 }
+
+/* Mobile-first composition overrides for the official refresh.
+   Keep desktop artwork and the existing frosted-glass treatment intact. */
+.release-card__intro > p { color: #b8b8b8; max-width: 47ch; font-size: 16px; }
+.new-hero__intro, .new-hero__actions, .release-card__intro, .release-card__actions,
+.dual-product__copy, .mode-stage > *, .spec-pair > *, .footer__grid > * { min-width: 0; }
+.new-hero__grid, .release-card { grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); }
+.release-card { grid-template-columns: minmax(0,1fr) minmax(0,1.15fr); }
+.hero-phone, .release-card__image img { height: auto; }
+
+@media (max-width: 900px) {
+  .new-hero__grid { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  .new-hero__copy { padding: 0; }
+  .new-hero__visual { min-height: 0; padding: 0; }
+  .hero-phone { width: min(100%,690px); max-width: 100%; transform: none; }
+  .hero-foot { max-width: 690px; margin: 0; padding-top: 4px; }
+  .release-card { grid-template-columns: minmax(0,1fr); min-height: 0; gap: 22px; }
+  .release-card__image img { max-height: 350px; max-width: 620px; }
+  .nav .nav__links { z-index: 3; max-height: calc(100dvh - 92px); overflow-y: auto; }
+  .mode-stage, .grade { grid-template-columns: minmax(0,1fr); }
+  .spec-card .kv dt, .spec-card .kv dd { min-width: 0; }
+}
+
+@media (max-width: 640px) {
+  :root { --gutter: clamp(14px,4.5vw,24px); }
+  body { min-width: 0; }
+  html { scroll-padding-top: 82px; }
+  .nav { top: 10px; }
+  .nav .nav__bar { height: 58px; gap: 7px; padding: 0 9px; }
+  .nav .nav__brand { gap: 5px; }
+  .nav .nav__brand .brand-mark { width: 27px; height: 27px; }
+  .nav .nav__brand .brand-wordmark { width: clamp(94px,27vw,130px); height: 39px; }
+  .nav .nav__play { font-size: 11px; height: 42px; padding: 0 10px; }
+  .nav .nav__menu { flex: 0 0 42px; width: 42px; height: 42px; font-size: 20px; }
+  .nav .nav__links { top: 65px; left: 0; right: 0; margin: 0; }
+  .nav .nav__links a { min-height: 44px; }
+
+  /* Put the product image directly after its headline/description, then actions. */
+  .new-hero { padding-top: 94px; }
+  .new-hero__grid { gap: 14px; grid-template-areas: "intro" "visual" "actions"; }
+  .new-hero__copy { display: contents; }
+  .new-hero__intro { grid-area: intro; }
+  .new-hero__visual { grid-area: visual; }
+  .new-hero__actions { grid-area: actions; }
+  .new-hero h1 { font-size: clamp(36px,10.3vw,62px); line-height: 1.02; margin: 17px 0 12px; text-wrap: balance; }
+  .new-hero h1 br, .release-card h2 br { display: none; }
+  .hero-kicker { font-size: 11px; line-height: 1.45; }
+  .hero-subtitle { font-size: clamp(18px,4.8vw,23px); margin-bottom: 10px; line-height: 1.25; }
+  .new-hero .lead { font-size: 14px; line-height: 1.55; max-width: 45ch; }
+  .hero-light { width: 100%; left: 0; top: 0; height: 100%; }
+  .hero-phone { width: 100%; max-width: 100%; filter: drop-shadow(0 12px 20px #0008); }
+  .hero-foot { gap: 6px 12px; flex-wrap: wrap; font-size: 10px; line-height: 1.4; margin: 0; }
+  .new-hero .hero__cta, .release-card .hero__cta {
+    display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-top: 0;
+  }
+  .new-hero .btn, .release-card .btn {
+    width: 100%; min-width: 0; min-height: 46px; height: auto; padding: 10px;
+    white-space: normal; text-align: center; font-size: 13px; line-height: 1.25;
+  }
+  .android-line { margin-top: 12px; gap: 10px; font-size: 11px; flex-wrap: wrap; }
+  .android-line img { width: 85px; height: 35px; }
+  .quick-facts { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0; padding-block: 0; margin-top: 22px; }
+  .quick-facts > div { min-width: 0; padding: 13px 12px; align-content: start; }
+  .quick-facts > div:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .quick-facts > div:nth-child(n+3) { border-top: 1px solid #ffffff1a; }
+  .quick-facts strong { font-size: clamp(21px,5.5vw,27px); }
+  .quick-facts span { overflow-wrap: anywhere; font-size: 11px; line-height: 1.4; }
+
+  .refresh-section { padding-block: 48px; }
+  .refresh-section + .refresh-section, .section + .refresh-section { padding-top: 30px; }
+  .section-intro { gap: 9px; margin-bottom: 19px; }
+  .section-intro h2 { font-size: clamp(28px,7.6vw,36px); text-wrap: balance; }
+  .section-intro p { font-size: 14px; }
+  .mode-stage .modes__panel { padding: 15px; }
+  .mode-stage h3 { font-size: 27px; }
+  .mode-tabs button { font-size: clamp(10px,2.8vw,12px); padding-inline: 4px; min-height: 40px; }
+  .dual-product { grid-template-columns: minmax(0,1.6fr) minmax(0,.65fr); min-height: 0; gap: 12px 5px; padding: 19px 15px; }
+  .dual-product__copy { grid-column: 1 / -1; }
+  .dual-product__land, .dual-product__port { margin: 0; }
+  .dual-product__port img { max-height: 200px; }
+  .interface-board .show__portrait { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+  .inspector-copy { flex-wrap: wrap; gap: 5px; }
+  .interface-rail { min-width: 0; }
+  .flowtabs { padding: 14px; }
+  .flowtabs .seg { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); overflow-x: visible; }
+  .flowtabs .seg button { padding: 5px 3px; white-space: normal; font-size: 10px; letter-spacing: .015em; height: auto; min-height: 42px; }
+  .spec-table table { min-width: 0; table-layout: fixed; font-size: 12px; }
+  .spec-table th, .spec-table td { padding: 12px 10px; overflow-wrap: anywhere; }
+  .spec-table th:first-child { width: 31%; }
+  .spec-table td:first-child { white-space: normal; }
+  .spec-table th { line-height: 1.4; letter-spacing: .06em; }
+  .spec-card { padding: 18px 16px; }
+  .spec-card .kv > div { gap: 10px; }
+
+  .release-card { grid-template-areas: "intro" "visual" "actions"; padding: clamp(17px,5vw,26px); gap: 16px; border-radius: 22px; }
+  .release-card__copy { display: contents; }
+  .release-card__intro { grid-area: intro; }
+  .release-card__image { grid-area: visual; }
+  .release-card__actions { grid-area: actions; }
+  .release-card h2 { margin: 12px 0; font-size: clamp(31px,8.5vw,46px); line-height: 1.06; text-wrap: balance; }
+  .release-card__intro > p { font-size: 14px; line-height: 1.6; }
+  .release-card__image img { display: block; width: 100%; height: auto; max-height: 280px; object-fit: contain; }
+  .footer__grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 16px; }
+  .footer__grid > :first-child { grid-column: 1 / -1; }
+  .footer__legal { gap: 6px; }
+}
+
+@media (max-width: 359px) {
+  .nav .nav__brand .brand-mark { width: 22px; height: 22px; }
+  .nav .nav__brand .brand-wordmark { width: 87px; height: 34px; }
+  .nav .nav__play { font-size: 10px; padding: 0 8px; }
+  .nav .nav__bar { gap: 5px; padding-inline: 7px; }
+  .release-card .hero__cta { grid-template-columns: 1fr; }
+}
+
+/* Compact landscape handsets: use width, not orientation alone, to keep both
+   hero columns readable and the navigation available. */
+@media (min-width: 641px) and (max-width: 900px) and (max-height: 500px) and (orientation: landscape) {
+  .new-hero { padding-top: 88px; }
+  .new-hero__grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 18px; align-items: center; }
+  .new-hero h1 { font-size: clamp(37px,5.5vw,50px); margin-block: 13px; }
+  .new-hero__visual { align-self: center; }
+  .new-hero .hero__cta { margin-top: 18px; gap: 8px; }
+  .new-hero .btn, .release-card .btn { min-height: 44px; height: auto; padding: 11px 14px; font-size: 12px; }
+  .android-line { margin-top: 15px; }
+  .release-card { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 18px; padding: 24px; }
+  .release-card h2 { font-size: 36px; }
+  .release-card__intro > p { font-size: 14px; }
+}
